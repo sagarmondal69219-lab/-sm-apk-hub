@@ -24,7 +24,10 @@ button{width:100%;padding:14px;border:0;border-radius:9px;font-size:16px;font-we
 <div class="logo">SM APK HUB</div>
 <p class="sub">Your simple app download portal</p>
 <section class="app">
-<div class="appicon">📱</div>
+<div class="appicon"><div class="appicon">
+  <img src="capcut.png" alt="CapCut Logo"
+       style="width:80px;height:80px;object-fit:contain;">
+</div></div>
 <h2>CAPCUT APK</h2>
 <p class="sub">Application download</p>
 </section>
