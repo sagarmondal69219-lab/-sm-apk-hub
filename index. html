@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SM APK HUB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101810;color:#fff;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{width:100%;max-width:390px;background:#19251b;border:1px solid #315238;border-radius:18px;padding:25px;text-align:center}
+.logo{font-size:30px;font-weight:800;color:#70df83}
+.sub{color:#b5c5b7;font-size:14px}
+.app{margin:25px 0;padding:20px;background:#223326;border-radius:14px}
+.appicon{font-size:45px}
+button{width:100%;padding:14px;border:0;border-radius:9px;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+.share{background:#229ed9;color:white}
+.download{background:#36bd61;color:#07150b}
+.download:disabled{background:#536456;color:#d4ddd5;cursor:not-allowed}
+.note{font-size:12px;color:#9daf9f;line-height:1.5;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="logo">SM APK HUB</div>
+<p class="sub">Your simple app download portal</p>
+<section class="app">
+<div class="appicon">📱</div>
+<h2>CAPCUT APK</h2>
+<p class="sub">Application download</p>
+</section>
+<p>Step 1: Share our Telegram channel with someone.</p>
+<button class="share" id="shareBtn">↗ Share Telegram Channel</button>
+<p id="status" class="sub">Step 2: Return here after sharing.</p>
+<button class="download" id="downloadBtn" disabled>🔒 Download APK</button>
+<p class="note">Sharing is not independently verified. The download button unlocks when you return from the share option.</p>
+</main>
+<script>
+const channel = "https://t.me/pwbjp";
+const apk = "https://drive.google.com/file/d/1wIAr7kl2Hp5YqvAhpCssG_stJ6vocnGm/view";
+document.getElementById("shareBtn").addEventListener("click",()=>{
+ const url="https://t.me/share/url?url="+encodeURIComponent(channel)+"&text="+encodeURIComponent("Check out this Telegram channel!");
+ window.open(url,"_blank");
+ document.getElementById("status").textContent="After sharing, tap Unlock Download.";
+ document.getElementById("downloadBtn").disabled=false;
+ document.getElementById("downloadBtn").textContent="Download APK";
+});
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+ if(!document.getElementById("downloadBtn").disabled) window.open(apk,"_blank");
+});
+</script>
+</body>
+</html>
